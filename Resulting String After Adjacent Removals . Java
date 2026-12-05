@@ -1,0 +1,26 @@
+class Solution {
+    public String resultingString(String s) {
+        StringBuilder stack = new StringBuilder();
+
+        for (char c : s.toCharArray()) {
+            stack.append(c);
+
+            int n = stack.length();
+
+            while (n >= 2) {
+                char a = stack.charAt(n - 2);
+                char b = stack.charAt(n - 1);
+
+                // Check consecutive characters (including a and z)
+                if (Math.abs(a - b) == 1 || Math.abs(a - b) == 25) {
+                    stack.delete(n - 2, n);
+                    n = stack.length();
+                } else {
+                    break;
+                }
+            }
+        }
+
+        return stack.toString();
+    }
+}
