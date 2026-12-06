@@ -1,0 +1,52 @@
+class Solution {
+    public int[][] validArrangement(int[][] pairs) {
+        int n = pairs.length;
+        Map<Integer, ArrayDeque<Integer>> adj = new HashMap<>();
+        Map<Integer, Integer> inDegree = new HashMap<>();
+        Map<Integer, Integer> outDegree = new HashMap<>();
+
+        for (int[] p : pairs) {
+            int u = p[0], v = p[1];
+            adj.computeIfAbsent(u, k -> new ArrayDeque<>()).add(v);
+            outDegree.put(u, outDegree.getOrDefault(u, 0) + 1);
+            inDegree.put(v, inDegree.getOrDefault(v, 0) + 1);
+        }
+
+        int start = pairs[0][0];
+        for (Map.Entry<Integer, Integer> entry : outDegree.entrySet()) {
+            int node = entry.getKey();
+            int out = entry.getValue();
+            int in = inDegree.getOrDefault(node, 0);
+            if (out - in == 1) {
+                start = node;
+                break;
+            }
+        }
+
+        int[][] result = new int[n][2];
+        int write_idx = n - 1;
+        Deque<Integer> st = new ArrayDeque<>();
+        st.push(start);
+
+        Integer prev_node = null;
+        boolean has_prev = false;
+
+        while (!st.isEmpty()) {
+            int curr = st.peek();
+            ArrayDeque<Integer> neighbors = adj.get(curr);
+            if (neighbors != null && !neighbors.isEmpty()) {
+                int next = neighbors.pop();
+                st.push(next);
+            } else {
+                st.pop();
+                if (has_prev) {
+                    result[write_idx--] = new int[]{curr, prev_node};
+                }
+                prev_node = curr;
+                has_prev = true;
+            }
+        }
+
+        return result;
+    }
+}
