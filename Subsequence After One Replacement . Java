@@ -1,0 +1,37 @@
+class Solution {
+    public boolean canMakeSubsequence(String s, String t) {
+        int n = s.length();
+        int m = t.length();
+
+        int p0 = 0; 
+        int p1 = 0; 
+
+        for (int i = 0; i < m; i++) {
+            char ch = t.charAt(i);
+
+            int newP0 = p0;
+            int newP1 = p1;
+
+            if (p0 < n && s.charAt(p0) == ch) {
+                newP0 = p0 + 1;
+            }
+
+            if (p1 < n && s.charAt(p1) == ch) {
+                newP1 = Math.max(newP1, p1 + 1);
+            }
+
+            if (p0 < n) {
+                newP1 = Math.max(newP1, p0 + 1);
+            }
+
+            p0 = newP0;
+            p1 = newP1;
+
+            if (p0 == n || p1 == n) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
